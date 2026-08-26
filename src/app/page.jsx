@@ -1,14 +1,22 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import Link from "next/link";
+import BannerCTA from "@/components/bannerCTA";
 
-export default function Home() {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default async function Home() {
+  await sleep(100);
+
   return (
     <>
       <main className="conteudo-principal">
         <div className="texto-principal">
           <h1>Unlock Your Business Potential With Facebook & Instagram Advertising</h1>
           <p className="apagado">Facebook Premier Level Partner Agency</p>
-          <button className="botao">Contato</button>
+          <Link href="/contato">
+            <button className="botao">Contato</button>
+          </Link>
         </div>
         <div className="imagem-principal">
           <img src="/imagens/foguete.webp" alt="Tier Icon" />
@@ -25,7 +33,7 @@ export default function Home() {
         <span className="destaque-numero">15+</span>
       </div>
 
-
+      <BannerCTA />
     </>
   );
 }

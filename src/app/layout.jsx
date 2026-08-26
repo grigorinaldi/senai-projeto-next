@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,35 +23,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="pt-br" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <header className="cabecalho">
-                <div className="logo">
-                  <Link href="/">
-                    <img src="/imagens/tierlogo.png" alt="Logo" width={100} height={100} />
-                  </Link>
-                </div>
-                <nav className="menu">
-                  <ul>
-                    <li><Link href="/sobre">Sobre Nós</Link></li>
-                    <li><Link href="/equipe">Nossa equipe</Link></li>
-                    <li><Link href="/contato">Contato</Link></li>
-                    <li><Link href="/login"><button className="botao2">Login</button></Link></li>
-                  </ul>
-                </nav>
-              </header>
+        <Header/>
         {children}
-        <footer>
-          <div className="rodape">
-              <img src="/imagens/tierlogo.png" alt="Logo" width={100} height={100} />
-            </div>
-            
-            <div className="rodape-links">
-            <div className="informacoes-rodape">
-              <p>Endereço: Rua Exemplo, 123, Cidade, Estado</p>
-              <p>Telefone: (11) 1234-5678</p>
-              <p>Email: contato@tieragency.com</p>
-            </div>
-          </div>
-        </footer>
+        <Footer/>
       </body>
     </html>
   );
